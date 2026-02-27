@@ -1,5 +1,6 @@
 import { Nullable } from '../../../core/type/app.type';
 
+// id, name, description, price, currency, availability, lastUpdated
 export class ProductDto {
   id: string;
   name: string;
