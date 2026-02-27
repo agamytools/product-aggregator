@@ -22,4 +22,18 @@ describe('AppController (e2e)', () => {
       .expect(200)
       .expect('Hello World!');
   });
+
+  it('/v1/products (GET)', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/v1/products')
+      .expect(200);
+    expect(Array.isArray(res.body)).toBe(true);
+  });
+
+  it('/v2/products (GET)', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/v2/products')
+      .expect(200);
+    expect(Array.isArray(res.body)).toBe(true);
+  });
 });

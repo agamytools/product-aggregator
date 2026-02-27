@@ -1,16 +1,13 @@
 import { Module } from '@nestjs/common';
-import { APP_FILTER } from '@nestjs/core';
 import { AppConfigModule } from './core/config/config.module';
-import { HttpExceptionFilter } from './core/http/exception-filter/http-exception.filter';
+import { ProductModule } from './domain/product/product.module';
+import { AppHttpModule } from './core/http/app-http.module';
+
+const coreModules = [AppConfigModule, AppHttpModule];
+const domainModules = [ProductModule];
 
 @Module({
-  imports: [AppConfigModule],
+  imports: [...coreModules, ...domainModules],
   controllers: [],
-  providers: [
-    {
-      provide: APP_FILTER,
-      useClass: HttpExceptionFilter,
-    },
-  ],
 })
 export class AppModule {}

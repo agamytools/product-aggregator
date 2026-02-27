@@ -1,6 +1,6 @@
 import { AppExceptionParams, BaseAppException } from './base-app.exception';
 import { HttpStatus } from '@nestjs/common';
-import { HttpCodeConst } from '@app/http/const/http-code.const';
+import { HttpCodeConst } from '../const/http-code.const';
 
 export class ValidationAppException extends BaseAppException {
   constructor(params: AppExceptionParams) {

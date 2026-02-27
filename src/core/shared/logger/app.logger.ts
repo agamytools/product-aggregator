@@ -7,13 +7,10 @@ export class AppLogger {
     console.log(`${timestamp} ${contextInfo} ${message}`);
   }
 
-  static error(message: string, trace?: string, context?: string) {
+  static error(message: string, error?: Error) {
     const timestamp = new Date().toISOString();
-    const contextInfo = context ? `[${context}]` : '';
-    console.error(`${timestamp} ${contextInfo} ${message}`);
-    if (trace) {
-      console.error(trace);
-    }
+    const errorInfo = error ? ` - ${error.stack || error.message}` : '';
+    console.error(`${timestamp} ${message}${errorInfo}`);
   }
 
   static warn(message: string, context?: string) {
