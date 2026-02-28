@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { ProductDto } from '../../../domain/product/dto/product.dto';
-import { RandomUtil } from '../../util/random.util';
+import { ExternalProductDto } from '../dto/external-product.dto';
+import { RandomUtil } from '../../../util/random.util';
 
 @Injectable()
 export class UdemyCourseProviderService {
-  async fetchProducts(): Promise<ProductDto[]> {
+  fetchProducts(): ExternalProductDto[] {
     // generate random course data
     return Array.from({ length: RandomUtil.getRandomInt(2, 6) }).map(
       (_, idx) => {
@@ -21,15 +21,16 @@ export class UdemyCourseProviderService {
           ),
         };
 
-        // convert to ProductDto
-        const dto: ProductDto = {
-          id: course.courseId,
+        // convert to dto
+        const dto: ExternalProductDto = {
           name: course.title,
           description: `${course.overview} (by ${course.instructor})`,
           price: course.price,
           currency: course.currency,
           availability: course.available,
           lastUpdated: course.last_updated,
+          provider: 'udemy',
+          externalId: course.courseId,
         };
         return dto;
       },

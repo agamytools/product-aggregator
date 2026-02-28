@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { ProductDto } from '../../../domain/product/dto/product.dto';
-import { RandomUtil } from '../../util/random.util';
+import { ExternalProductDto } from '../dto/external-product.dto';
+import { RandomUtil } from '../../../util/random.util';
 
 @Injectable()
 export class SteamSoftwareProviderService {
 
-  async fetchProducts(): Promise<ProductDto[]> {
+  fetchProducts(): ExternalProductDto[] {
     // generate random software data
     return Array.from({ length: RandomUtil.getRandomInt(4, 10) }).map(
       (_, idx) => {
@@ -22,13 +22,14 @@ export class SteamSoftwareProviderService {
           ),
         };
 
-        const dto: ProductDto = {
-          id: software.licenseKey,
+        const dto: ExternalProductDto = {
           name: software.name,
           description: `${software.description} (by ${software.vendor})`,
           price: software.price,
           currency: software.currency,
           availability: software.available,
+          provider: 'steam',
+          externalId: software.licenseKey,
           lastUpdated: software.last_updated,
         };
         return dto;

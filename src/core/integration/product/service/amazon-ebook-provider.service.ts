@@ -1,11 +1,12 @@
 // ...existing code...
 import { Injectable } from '@nestjs/common';
-import { ProductDto } from '../../../domain/product/dto/product.dto';
-import { RandomUtil } from '../../util/random.util';
+import { ExternalProductDto } from '../dto/external-product.dto';
+import { RandomUtil } from '../../../util/random.util';
 
 @Injectable()
 export class AmazonEbookProviderService {
-  async fetchProducts(): Promise<ProductDto[]> {
+
+  fetchProducts(): ExternalProductDto[] {
     // generate random e-book data
     return Array.from({ length: RandomUtil.getRandomInt(5, 12) }).map(() => {
       const asin = RandomUtil.getRandomString(10);
@@ -28,6 +29,8 @@ export class AmazonEbookProviderService {
         currency,
         availability,
         lastUpdated,
+        provider: 'amazon',
+        externalId: asin,
       };
     });
   }

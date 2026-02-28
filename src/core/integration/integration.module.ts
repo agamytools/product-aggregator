@@ -1,15 +1,21 @@
 import { Module } from '@nestjs/common';
-import { AmazonEbookProviderService } from './product/amazon-ebook-provider.service';
-import { SteamSoftwareProviderService } from './product/steam-software-provider.service';
-import { UdemyCourseProviderService } from './product/udemy-course-provider.service';
+import { ProviderSchedulerService } from './provider-scheduler.service';
+import { AmazonEbookProviderService } from './product/service/amazon-ebook-provider.service';
+import { SteamSoftwareProviderService } from './product/service/steam-software-provider.service';
+import { UdemyCourseProviderService } from './product/service/udemy-course-provider.service';
 
-const providers = [
-  AmazonEbookProviderService,
-  SteamSoftwareProviderService,
-  UdemyCourseProviderService,
-];
 @Module({
-  providers,
-  exports: providers,
+  providers: [
+    AmazonEbookProviderService,
+    SteamSoftwareProviderService,
+    UdemyCourseProviderService,
+    ProviderSchedulerService,
+  ],
+  exports: [
+    AmazonEbookProviderService,
+    SteamSoftwareProviderService,
+    UdemyCourseProviderService,
+    ProviderSchedulerService,
+  ],
 })
 export class IntegrationModule {}
