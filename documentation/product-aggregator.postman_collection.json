@@ -1,0 +1,448 @@
+{
+  "info": {
+    "_postman_id": "282fc217-2ec3-409b-a295-69f8e24c66ae",
+    "name": "product-aggregator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "42149641"
+  },
+  "item": [
+    {
+      "name": "get products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/api/v1/products?cursor=019ca3fc-f5f2-7849-881f-1352f5d5cffa",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "cursor",
+              "value": "019ca3fc-f5f2-7849-881f-1352f5d5cffa"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/api/v1/products",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "574"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"23e-nyqnvcTU5XUSatQ4gsYLt/howBY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Feb 2026 11:32:25 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"records\": [\n            {\n                \"id\": \"NN0sVcR9BQ\",\n                \"name\": \"E-Book: B7jHqs9c Vol.2\",\n                \"description\": \"A compelling story about Spq5PhUnZ9nB. (by Author TBfmrQ)\",\n                \"price\": 21.94,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-01-30T10:18:58.317Z\"\n            },\n            {\n                \"id\": \"PfGxzWNK3z\",\n                \"name\": \"E-Book: 3EgxnKY2 Vol.4\",\n                \"description\": \"A compelling story about PzPbcu5Ycd7O. (by Author qI7kFt)\",\n                \"price\": 12.07,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-07T21:34:25.681Z\"\n            }\n        ],\n        \"meta\": {\n            \"total\": -1,\n            \"nextCursor\": \"PfGxzWNK3z\"\n        }\n    },\n    \"code\": \"SUCCESS\",\n    \"status\": 200\n}"
+        },
+        {
+          "name": "success with page and limit",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/api/v1/products?page=1&limit=20",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "4856"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"12f8-kpaRYsGiyZpoPzOpHF/KDDNQC4w\""
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Feb 2026 11:32:56 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"records\": [\n            {\n                \"id\": \"NN0sVcR9BQ\",\n                \"name\": \"E-Book: B7jHqs9c Vol.2\",\n                \"description\": \"A compelling story about Spq5PhUnZ9nB. (by Author TBfmrQ)\",\n                \"price\": 21.94,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-01-30T10:18:58.317Z\"\n            },\n            {\n                \"id\": \"PfGxzWNK3z\",\n                \"name\": \"E-Book: 3EgxnKY2 Vol.4\",\n                \"description\": \"A compelling story about PzPbcu5Ycd7O. (by Author qI7kFt)\",\n                \"price\": 12.07,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-07T21:34:25.681Z\"\n            },\n            {\n                \"id\": \"3rT18xlC2x\",\n                \"name\": \"E-Book: 2KKHPfwA Vol.3\",\n                \"description\": \"A compelling story about ewuWxu2L68D4. (by Author 5DEXHi)\",\n                \"price\": 24.94,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-16T05:37:16.895Z\"\n            },\n            {\n                \"id\": \"iZHJNCBg3I\",\n                \"name\": \"E-Book: tNdquxxp Vol.2\",\n                \"description\": \"A compelling story about TCsgdUGVm2F8. (by Author eUnxQB)\",\n                \"price\": 22.01,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-24T12:27:49.114Z\"\n            },\n            {\n                \"id\": \"wwZcFQI5ss\",\n                \"name\": \"E-Book: EEl57EpZ Vol.5\",\n                \"description\": \"A compelling story about Uhc3m5E3xHjU. (by Author iarejM)\",\n                \"price\": 11.75,\n                \"currency\": \"USD\",\n                \"availability\": false,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-21T12:03:03.387Z\"\n            },\n            {\n                \"id\": \"eQbn6TBxZ4\",\n                \"name\": \"E-Book: 9WGHT86a Vol.2\",\n                \"description\": \"A compelling story about YioxrlwVVo1v. (by Author WIk2Aa)\",\n                \"price\": 26.8,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-06T09:28:54.491Z\"\n            },\n            {\n                \"id\": \"apO2iiVkHu\",\n                \"name\": \"E-Book: TPa5K5MD Vol.2\",\n                \"description\": \"A compelling story about aAbxSpwbOeGS. (by Author oXKo07)\",\n                \"price\": 10.28,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-01-29T11:53:51.459Z\"\n            },\n            {\n                \"id\": \"5lchLyTWmu\",\n                \"name\": \"E-Book: DVeo6WvP Vol.3\",\n                \"description\": \"A compelling story about WWHzQ1xWBhFh. (by Author ARbc9R)\",\n                \"price\": 18.42,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-24T08:45:48.959Z\"\n            },\n            {\n                \"id\": \"P4DMFLK9Zw\",\n                \"name\": \"E-Book: JMnesuG5 Vol.3\",\n                \"description\": \"A compelling story about YC2ZDMDsnYSp. (by Author 9vC36p)\",\n                \"price\": 12.63,\n                \"currency\": \"USD\",\n                \"availability\": false,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-27T19:10:26.954Z\"\n            },\n            {\n                \"id\": \"8Q8wSYl8Vv\",\n                \"name\": \"E-Book: cdzqCAiw Vol.4\",\n                \"description\": \"A compelling story about W7aFRDBnF4pE. (by Author pS9cQX)\",\n                \"price\": 9.56,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-14T05:51:40.613Z\"\n            },\n            {\n                \"id\": \"QFCRWpn87m\",\n                \"name\": \"E-Book: Olf6OKkF Vol.2\",\n                \"description\": \"A compelling story about Wy6SoiUuauDT. (by Author mbBc9Z)\",\n                \"price\": 16.09,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-06T14:51:24.078Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f0-7b47-a0f3-6664fd85e878\",\n                \"name\": \"Software 1\",\n                \"description\": \"9Z3LfX2QKkK69kkY7T7eaAQtJ09W7O (by Vendor 0bj6)\",\n                \"price\": 85,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T10:51:15.458Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51daa8ffb5a9\",\n                \"name\": \"Software 5\",\n                \"description\": \"gfpVdhBtlZUCW40M5081mPLZSUZZXo (by Vendor mnYO)\",\n                \"price\": 215,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T10:09:22.254Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51d7f1e6f4cb\",\n                \"name\": \"Software 2\",\n                \"description\": \"OQ44dFIeJfwQdXVnq0MtGXZwvdbDxL (by Vendor RPzE)\",\n                \"price\": 239,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T08:57:00.188Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51d8072a9d90\",\n                \"name\": \"Software 3\",\n                \"description\": \"2miArJQV2327jiAU1CdEoUJMFZdAff (by Vendor HucS)\",\n                \"price\": 92,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T10:13:44.296Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51db95f2b69d\",\n                \"name\": \"Software 6\",\n                \"description\": \"Nq68DqnJrnednVBXRwIbUNV83oeOIa (by Vendor 8oWd)\",\n                \"price\": 138,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T10:07:12.961Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51d96eb40b00\",\n                \"name\": \"Software 4\",\n                \"description\": \"cxXhHFHGeKtnN2ZVb6hhqlTDAhBzX8 (by Vendor QP3F)\",\n                \"price\": 38,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T09:17:52.158Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f1-7b53-b019-51dc4220ba32\",\n                \"name\": \"Software 7\",\n                \"description\": \"UH1ABbN9Chkjj6K5OvmPlFtUBCzuJr (by Vendor iIcc)\",\n                \"price\": 207,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T08:44:45.079Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f2-7849-881f-1352f5d5cffa\",\n                \"name\": \"Software 9\",\n                \"description\": \"OdWQPSMMWjlF8WfcOxTaNYAJ1ifDsM (by Vendor IFA0)\",\n                \"price\": 271,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T10:21:47.316Z\"\n            },\n            {\n                \"id\": \"019ca3fc-f5f2-7849-881f-1351af451b2b\",\n                \"name\": \"Software 8\",\n                \"description\": \"qVjO7NHWNadSEG0JDmjoX17rmNRH4w (by Vendor CArJ)\",\n                \"price\": 133,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"steam\",\n                \"lastUpdated\": \"2026-02-28T08:40:27.506Z\"\n            }\n        ],\n        \"meta\": {\n            \"total\": 82,\n            \"nextCursor\": null\n        }\n    },\n    \"code\": \"SUCCESS\",\n    \"status\": 200\n}"
+        },
+        {
+          "name": "success with cursor pagination",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/api/v1/products?cursor=019ca3fc-f5f2-7849-881f-1352f5d5cffa",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "019ca3fc-f5f2-7849-881f-1352f5d5cffa"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "574"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"23e-nyqnvcTU5XUSatQ4gsYLt/howBY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Feb 2026 11:33:31 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"records\": [\n            {\n                \"id\": \"NN0sVcR9BQ\",\n                \"name\": \"E-Book: B7jHqs9c Vol.2\",\n                \"description\": \"A compelling story about Spq5PhUnZ9nB. (by Author TBfmrQ)\",\n                \"price\": 21.94,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-01-30T10:18:58.317Z\"\n            },\n            {\n                \"id\": \"PfGxzWNK3z\",\n                \"name\": \"E-Book: 3EgxnKY2 Vol.4\",\n                \"description\": \"A compelling story about PzPbcu5Ycd7O. (by Author qI7kFt)\",\n                \"price\": 12.07,\n                \"currency\": \"USD\",\n                \"availability\": true,\n                \"provider\": \"amazon\",\n                \"lastUpdated\": \"2026-02-07T21:34:25.681Z\"\n            }\n        ],\n        \"meta\": {\n            \"total\": -1,\n            \"nextCursor\": \"PfGxzWNK3z\"\n        }\n    },\n    \"code\": \"SUCCESS\",\n    \"status\": 200\n}"
+        }
+      ]
+    },
+    {
+      "name": "get product by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/api/v1/products/:productId?includePriceHistory=true",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products",
+            ":productId"
+          ],
+          "query": [
+            {
+              "key": "includePriceHistory",
+              "value": "true"
+            }
+          ],
+          "variable": [
+            {
+              "key": "productId",
+              "value": "d1a08b8a-c425-48c1-bce9-2c3169803543"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product details with history",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/api/v1/products/:productId?includePriceHistory=true",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                ":productId"
+              ],
+              "query": [
+                {
+                  "key": "includePriceHistory",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "d1a08b8a-c425-48c1-bce9-2c3169803543"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "448"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1c0-G7Py/cwR616pTJ4x9Fb2+lISciY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Feb 2026 11:35:11 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"id\": \"d1a08b8a-c425-48c1-bce9-2c3169803543\",\n        \"name\": \"Course 2\",\n        \"description\": \"DaMGgWOKxtZzJioKn2u7vIO0WTE7sJZruYB (by Instructor tdCb5)\",\n        \"price\": 188,\n        \"currency\": \"USD\",\n        \"availability\": false,\n        \"lastUpdated\": \"2026-02-28T10:19:34.730Z\",\n        \"priceHistory\": [\n            {\n                \"id\": \"019ca403-9906-78ad-888a-4fdb4dd8cb90\",\n                \"productId\": \"d1a08b8a-c425-48c1-bce9-2c3169803543\",\n                \"oldPrice\": 0,\n                \"newPrice\": 188,\n                \"changedAt\": \"2026-02-28T11:30:25.158Z\"\n            }\n        ]\n    },\n    \"code\": \"SUCCESS\",\n    \"status\": 200\n}"
+        }
+      ]
+    },
+    {
+      "name": "product change in timeframe",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/api/v1/products/changes/within-timeframe?from=2026-02-01&to=2026-03-01",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "products",
+            "changes",
+            "within-timeframe"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2026-02-01"
+            },
+            {
+              "key": "to",
+              "value": "2026-03-01"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "product details with history",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/api/v1/products/:productId?includePriceHistory=true",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                ":productId"
+              ],
+              "query": [
+                {
+                  "key": "includePriceHistory",
+                  "value": "true"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "d1a08b8a-c425-48c1-bce9-2c3169803543"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "448"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1c0-G7Py/cwR616pTJ4x9Fb2+lISciY\""
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Feb 2026 11:35:11 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"data\": {\n        \"id\": \"d1a08b8a-c425-48c1-bce9-2c3169803543\",\n        \"name\": \"Course 2\",\n        \"description\": \"DaMGgWOKxtZzJioKn2u7vIO0WTE7sJZruYB (by Instructor tdCb5)\",\n        \"price\": 188,\n        \"currency\": \"USD\",\n        \"availability\": false,\n        \"lastUpdated\": \"2026-02-28T10:19:34.730Z\",\n        \"priceHistory\": [\n            {\n                \"id\": \"019ca403-9906-78ad-888a-4fdb4dd8cb90\",\n                \"productId\": \"d1a08b8a-c425-48c1-bce9-2c3169803543\",\n                \"oldPrice\": 0,\n                \"newPrice\": 188,\n                \"changedAt\": \"2026-02-28T11:30:25.158Z\"\n            }\n        ]\n    },\n    \"code\": \"SUCCESS\",\n    \"status\": 200\n}"
+        }
+      ]
+    }
+  ]
+}
