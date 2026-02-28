@@ -7,7 +7,7 @@ import { GetChangedProductsWithinFrameQueryDto } from '../dto/request/get-change
 
 @ApiTags('products')
 @Controller('/api/v1/products')
-export class ProductControllerV1 {
+export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   @ApiOperation({ summary: 'Get a list of aggregated products' })

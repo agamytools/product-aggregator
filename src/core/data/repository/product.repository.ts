@@ -5,33 +5,49 @@ import { PrismaService } from '../db/prisma.service';
 import { GetProductsQueryDto } from '../../../domain/product/dto/request/get-products-query.dto';
 import { ProductsResponseDto } from '../../../domain/product/dto/response/get-products-response.dto';
 import { GetChangedProductsWithinFrameQueryDto } from '../../../domain/product/dto/request/get-changed-products-within-frame-query.dto';
+import { UuidUtil } from '../../util/uuid.util';
 
 @Injectable()
 export class ProductRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async upsertProduct(
-    product: Partial<ProductModel> & { externalId: string; provider: string },
-  ): Promise<ProductModel> {
-    return this.prisma.product.upsert({
+  async upsertProduct(product: Partial<ProductModel>): Promise<ProductModel> {
+    const createdProduct = (await this.prisma.product.upsert({
       where: {
         externalId_provider: {
-          externalId: product.externalId,
-          provider: product.provider,
+          externalId: product.externalId ?? '',
+          provider: product.provider ?? '',
         },
       },
       update: {
         ...product,
         updatedAt: new Date(),
       },
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
       create: {
-        ...product,
+        externalId: product.externalId ?? '',
+        provider: product.provider ?? '',
+        name: product.name ?? '',
+        description: product.description ?? '',
+        price: product.price ?? 0,
+        currency: product.currency ?? '',
+        availability: product.availability ?? false,
+        lastUpdated: product.lastUpdated ?? new Date(),
         createdAt: new Date(),
         updatedAt: new Date(),
       },
-    }) as unknown as ProductModel;
+    })) as unknown as ProductModel;
+
+    // log price history for first time (new product)
+    const isNew =
+      createdProduct.createdAt.getTime() === createdProduct.updatedAt.getTime();
+    const shouldLogPriceHistory =
+      isNew || createdProduct.price !== product.price;
+    const oldPrice = isNew ? 0 : createdProduct.price;
+    const newPrice = product.price ?? createdProduct.price;
+    if (shouldLogPriceHistory) {
+      await this.logPriceHistory(createdProduct.id, oldPrice, newPrice);
+    }
+    return createdProduct;
   }
 
   async logPriceHistory(
@@ -39,33 +55,22 @@ export class ProductRepository {
     oldPrice: number,
     newPrice: number,
   ): Promise<PriceHistoryModel> {
-    return this.prisma.priceHistory.create({
+    return (await this.prisma.priceHistory.create({
       data: {
+        id: UuidUtil.generateUuidV7(),
         productId,
         oldPrice,
         newPrice,
         changedAt: new Date(),
       },
-    }) as unknown as PriceHistoryModel;
-  }
-
-  async markStaleProducts(staleThreshold: number): Promise<number> {
-    const thresholdDate = new Date(Date.now() - staleThreshold);
-    const { count } = await this.prisma.product.updateMany({
-      where: {
-        lastUpdated: { lt: thresholdDate },
-        isStale: false,
-      },
-      data: { isStale: true },
-    });
-    return count;
+    })) as unknown as PriceHistoryModel;
   }
 
   async getProducts(getProductsQueryDto: GetProductsQueryDto) {
     const productsResponseDto: ProductsResponseDto = {
       records: [],
       meta: {
-        total: 0,
+        total: -1,
         nextCursor: null,
       },
     };
@@ -169,7 +174,7 @@ export class ProductRepository {
           lte: to,
         },
       },
-      orderBy: { updatedAt: 'asc' },
+      orderBy: { lastUpdated: 'asc' },
     }) as unknown as ProductModel[];
   }
 }

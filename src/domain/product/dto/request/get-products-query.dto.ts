@@ -2,9 +2,12 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsInt, IsOptional, IsString } from 'class-validator';
 import { Transform } from 'class-transformer';
 
-//ET /productsList all products with filters: name, price range, availability, provider + pagination
+//productsList all products with filters: name, price range, availability, provider + pagination
 export class GetProductsQueryDto {
-  @ApiPropertyOptional({ description: 'Page number for pagination', type: Number })
+  @ApiPropertyOptional({
+    description: 'Page number for pagination',
+    type: Number,
+  })
   @Transform(({ value }) => {
     if (value === undefined) {
       return undefined;

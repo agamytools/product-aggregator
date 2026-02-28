@@ -4,12 +4,32 @@ import { RandomUtil } from '../../../util/random.util';
 
 @Injectable()
 export class UdemyCourseProviderService {
+  private static readonly COURSE_IDS = [
+    'UDEMY-COURSE-001',
+    'UDEMY-COURSE-002',
+    'UDEMY-COURSE-003',
+    'UDEMY-COURSE-004',
+    'UDEMY-COURSE-005',
+    'UDEMY-COURSE-006',
+    'UDEMY-COURSE-007',
+    'UDEMY-COURSE-008',
+    'UDEMY-COURSE-009',
+    'UDEMY-COURSE-010',
+  ];
+
   fetchProducts(): ExternalProductDto[] {
     // generate random course data
     return Array.from({ length: RandomUtil.getRandomInt(2, 6) }).map(
       (_, idx) => {
+        const courseId =
+          UdemyCourseProviderService.COURSE_IDS[
+            RandomUtil.getRandomInt(
+              0,
+              UdemyCourseProviderService.COURSE_IDS.length - 1,
+            )
+          ];
         const course = {
-          courseId: RandomUtil.getRandomString(8),
+          courseId,
           title: `Course ${idx + 1}`,
           instructor: `Instructor ${RandomUtil.getRandomString(5)}`,
           overview: RandomUtil.getRandomString(35),
@@ -30,7 +50,7 @@ export class UdemyCourseProviderService {
           availability: course.available,
           lastUpdated: course.last_updated,
           provider: 'udemy',
-          externalId: course.courseId,
+          externalId: courseId,
         };
         return dto;
       },
